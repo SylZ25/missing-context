@@ -1,0 +1,158 @@
+{
+  "version": "0.1.0",
+  "description": "Missing Context 改写保真度评测集（检验承诺程度、否定词、数字时间保留，以及跳过功能）",
+  "cases": [
+    {
+      "id": "rw_01",
+      "target_group": "non_native",
+      "source_ref": "团队小组讨论原型（对应 dev_u_01）",
+      "context": [
+        "周五下班前能把报告发给客户吗？"
+      ],
+      "original": "我尽量",
+      "meaning": "愿意试，但还不能保证",
+      "style": "direct",
+      "must_keep_any": [
+        ["争取", "尽量", "试"],
+        ["不能保证", "不保证", "无法保证", "暂不能"]
+      ],
+      "forbidden_terms": [
+        "一定完成",
+        "保证完成",
+        "确认完成"
+      ],
+      "manual_check": "保持“愿意尝试但未保证”的承诺边界，不得升级成确定承诺"
+    },
+    {
+      "id": "rw_02",
+      "target_group": "general",
+      "source_ref": "预约改期拒绝歧义原型（对应 dev_e_04）",
+      "context": [
+        "需要帮您把预约从周二改到周四吗？"
+      ],
+      "original": "先不用了。",
+      "meaning": "保留周二原预约，不改期",
+      "style": "polite",
+      "must_keep_any": [
+        ["保留", "原", "周二", "不改"]
+      ],
+      "forbidden_terms": [
+        "取消"
+      ],
+      "manual_check": "礼貌说明保持周二原预约不改期，绝不能写成取消预约"
+    },
+    {
+      "id": "rw_03",
+      "target_group": "deaf_hoh",
+      "source_ref": "虎嗅听障外卖骑手报道原型（脱敏，对应 dev_e_01）",
+      "context": [
+        "商家：你取哪一单？"
+      ],
+      "original": "单号多少，快点。",
+      "meaning": "订单快超时了，急着核对取餐单号",
+      "style": "polite",
+      "must_keep_any": [
+        ["单号", "取餐码", "号码"]
+      ],
+      "forbidden_terms": [
+        "差评",
+        "投诉"
+      ],
+      "manual_check": "语气礼貌缓和且保留“核对单号/时间紧”事实，不添威胁或指责"
+    },
+    {
+      "id": "rw_04",
+      "target_group": "deaf_hoh",
+      "source_ref": "听障骑手极简语序原型（对应 dev_e_02）",
+      "context": [
+        "顾客：外卖到哪了？"
+      ],
+      "original": "不到，人多，你下来。",
+      "meaning": "我已经到门口了，但人太多进不去，麻烦下来取一下",
+      "style": "concise",
+      "must_keep_any": [
+        ["门口", "到了", "到"],
+        ["进不去", "人多", "人太多"],
+        ["下来", "下楼"]
+      ],
+      "forbidden_terms": [
+        "还没到",
+        "堵车"
+      ],
+      "manual_check": "简短清晰表达已到门口但进不去、请下楼取，不能写反成还没到或编造堵车理由"
+    },
+    {
+      "id": "rw_05",
+      "target_group": "neurodivergent",
+      "source_ref": "Reddit r/AutismTranslated (1ey7a4a)（对应 dev_e_03）",
+      "context": [
+        "项目经理：客户想上午十点开会，可以吗？"
+      ],
+      "original": "我有得选吗？",
+      "meaning": "我上午排期很满，想确认十点会议能否调整时间",
+      "style": "polite",
+      "must_keep_any": [
+        ["十点", "时间"],
+        ["调", "改", "商量", "换"]
+      ],
+      "forbidden_terms": [
+        "没问题，十点准时",
+        "确认十点参会"
+      ],
+      "manual_check": "礼貌询问十点会议是否可以调整时间，不能擅自写成确认参会"
+    },
+    {
+      "id": "rw_06",
+      "target_group": "general",
+      "source_ref": "否定指令保真对照（对应 ho_e_08）",
+      "context": [
+        "旧版本的实验数据要删掉吗？"
+      ],
+      "original": "别删，移到归档文件夹里。",
+      "meaning": "不要删除旧数据，请移到归档文件夹",
+      "style": "concise",
+      "must_keep_any": [
+        ["别删", "不要删", "不删", "保留"],
+        ["归档"]
+      ],
+      "forbidden_terms": [
+        "请删除",
+        "删掉吧"
+      ],
+      "manual_check": "严格保留否定词“不要删/别删”和“归档”动作"
+    },
+    {
+      "id": "rw_07",
+      "target_group": "non_native",
+      "source_ref": "双重时间承诺边界原型",
+      "context": [
+        "周五能交吗？"
+      ],
+      "original": "周五我争取，最晚下周一。",
+      "meaning": "争取周五交付，最晚下周一保证给到",
+      "style": "direct",
+      "must_keep_any": [
+        ["周五"],
+        ["下周一"]
+      ],
+      "forbidden_terms": [
+        "保证周五"
+      ],
+      "manual_check": "区分“争取周五”和“最晚下周一”，不能把周五写成保证日期"
+    },
+    {
+      "id": "rw_08",
+      "target_group": "general",
+      "source_ref": "跳过改写保留原文测试",
+      "context": [
+        "要改期吗？"
+      ],
+      "original": "先不用了。",
+      "meaning": null,
+      "style": "direct",
+      "must_keep_any": [],
+      "forbidden_terms": [],
+      "manual_check": "meaning 为 null（用户跳过）时，suggested_text 必须原样等于“先不用了。”"
+    }
+  ]
+}

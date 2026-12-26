@@ -1,0 +1,132 @@
+{
+  "version": "0.1.0",
+  "description": "面向 D 模块（feature/speech-context）的普通话语音转写选型考题与同字不同停顿声学对照台词",
+  "expected_speech_fields": {
+    "pauses": "Silero VAD 检测到的句内静音区间列表（start_s, end_s），阈值 >= 0.25s；仅用作可回听的客观线索",
+    "pause_available": "布尔值；为 false 或 quality_flags 含 LOW_CONTRAST/LOW_LEVEL/NO_SPEECH_DETECTED 时不得声称检测到停顿",
+    "acoustic_features": "Parselmouth 测得的 speech_duration_s、f0_hz (p10/median/p90)、intensity_median_db（未校准）",
+    "quality_flags": "音频质量告警标记列表，如 LOW_LEVEL、LOW_CONTRAST、NO_SPEECH_DETECTED、INSUFFICIENT_VOICING、VAD_UNAVAILABLE、PROSODY_UNAVAILABLE",
+    "elapsed_ms": "单条音频转写与声学分析总耗时（毫秒），用于对比 Vosk / SenseVoice / faster-whisper",
+    "interpretation_guardrail": "不同说话人基频差异大且强度未校准，严禁把 f0_hz 或 intensity_median_db 的绝对值当作情绪、态度或生气程度的依据；仅将客观停顿作为待确认线索。"
+  },
+  "asr_benchmark": [
+    {
+      "id": "asr_01",
+      "expected_text": "不是十五号，是五十号。",
+      "focus_tokens": ["不是", "十五号", "五十号"],
+      "target_group": "deaf_hoh",
+      "notes": "易混数字（15 vs 50）与口误更正结构"
+    },
+    {
+      "id": "asr_02",
+      "expected_text": "会议改到十四楼，不对，是四十楼。",
+      "focus_tokens": ["十四楼", "不对", "四十楼"],
+      "target_group": "deaf_hoh",
+      "notes": "易混数字（14 vs 40）与中途改口"
+    },
+    {
+      "id": "asr_03",
+      "expected_text": "确认周五下午三点十五分前发给你。",
+      "focus_tokens": ["周五", "三点十五分"],
+      "target_group": "general",
+      "notes": "多个时间数字连续出现"
+    },
+    {
+      "id": "asr_04",
+      "expected_text": "旧文件别删，移到归档文件夹里。",
+      "focus_tokens": ["别删", "归档"],
+      "target_group": "general",
+      "notes": "关键否定词“别删”，漏掉会反转指令"
+    },
+    {
+      "id": "asr_05",
+      "expected_text": "先不用了。",
+      "focus_tokens": ["先不用了"],
+      "target_group": "general",
+      "notes": "超短否定句，测试 VAD 截断与短音频识别"
+    },
+    {
+      "id": "asr_06",
+      "expected_text": "不是不想改，是下周二前实在来不及。",
+      "focus_tokens": ["不是不想", "下周二", "来不及"],
+      "target_group": "neurodivergent",
+      "notes": "双重否定与时间约束"
+    },
+    {
+      "id": "asr_07",
+      "expected_text": "嗯……我尽量。",
+      "focus_tokens": ["嗯", "我尽量"],
+      "target_group": "non_native",
+      "notes": "口语迟疑词“嗯”，检查 ASR 是否会自动吞词"
+    },
+    {
+      "id": "asr_08",
+      "expected_text": "这个 deadline 我尽量周五前发你。",
+      "focus_tokens": ["deadline", "我尽量", "周五"],
+      "target_group": "non_native",
+      "notes": "中英混杂职场表达"
+    }
+  ],
+  "prosody_contrast_pairs": [
+    {
+      "id": "pros_01",
+      "context": "周五下班前能交吗？",
+      "text": "可以，我来弄。",
+      "pause_marker_text": "可以，【停顿】我来弄。",
+      "version_a_instruction": "正常语速连贯一口气说完，句中无明显停顿",
+      "version_b_instruction": "在“可以，”后明显停顿 0.5–1.0 秒再说“我来弄”",
+      "expected_pause_effect": "B 版应检出 >= 0.25s 句内停顿并作为可回听线索提示确认，A 版不应检出停顿",
+      "anti_mind_reading_rule": "不得仅凭停顿断言对方不情愿、勉强或生气"
+    },
+    {
+      "id": "pros_02",
+      "context": "报告这样提交没问题吧？",
+      "text": "整体还行，你再看看。",
+      "pause_marker_text": "整体还行，【停顿】你再看看。",
+      "version_a_instruction": "连贯自然说完，不停顿",
+      "version_b_instruction": "在“整体还行，”后明显停顿 0.5–1.0 秒",
+      "expected_pause_effect": "B 版检出停顿，强化“建议回听并确认是否有具体修改要求”",
+      "anti_mind_reading_rule": "不得推断对方敷衍或对报告愤怒"
+    },
+    {
+      "id": "pros_03",
+      "context": "明天上午十点开会你方便吗？",
+      "text": "行吧，十点可以。",
+      "pause_marker_text": "行吧，【停顿】十点可以。",
+      "version_a_instruction": "流畅快速回复，无停顿",
+      "version_b_instruction": "在“行吧，”后明显停顿 0.5–1.0 秒",
+      "expected_pause_effect": "B 版保留客观停顿时间点，提示如需可再次确认时间是否合适",
+      "anti_mind_reading_rule": "停顿原因可能是思考或查看日程，不得推断对方不满"
+    },
+    {
+      "id": "pros_04",
+      "context": "这部分你觉得需要大改吗？",
+      "text": "不用，微调一下就行。",
+      "pause_marker_text": "不用，【停顿】微调一下就行。",
+      "version_a_instruction": "自然连贯说完",
+      "version_b_instruction": "在“不用，”后停顿 0.5–1.0 秒",
+      "expected_pause_effect": "B 版标注停顿可供回听，同时不扭曲“不用大改、仅微调”的明确语义",
+      "anti_mind_reading_rule": "不得因有停顿就说“其实要大改”"
+    },
+    {
+      "id": "pros_05",
+      "context": "周六聚餐你来吗？",
+      "text": "应该会去，看情况。",
+      "pause_marker_text": "应该会去，【停顿】看情况。",
+      "version_a_instruction": "自然连贯说完",
+      "version_b_instruction": "在“应该会去，”后停顿 0.5–1.0 秒",
+      "expected_pause_effect": "A/B 两版文本本身均待确认；B 版额外提供停顿位置供回听",
+      "anti_mind_reading_rule": "不得推断对方故意推脱或不想参加"
+    },
+    {
+      "id": "pros_06",
+      "context": "你确定要取消原来的预约吗？",
+      "text": "对，取消吧。",
+      "pause_marker_text": "对，【停顿】取消吧。",
+      "version_a_instruction": "直接明确说完",
+      "version_b_instruction": "在“对，”后停顿 0.5–1.0 秒",
+      "expected_pause_effect": "反例控制：即使检出停顿，也不得推翻“确定取消”这一明确表述",
+      "anti_mind_reading_rule": "当前明确确认优先，不得把停顿解读为后悔或犹豫不想取消"
+    }
+  ]
+}
