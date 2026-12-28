@@ -1,0 +1,753 @@
+{
+  "version": "0.1.0",
+  "description": "Missing Context 语境推理与澄清评测集（基于开源学术语料与真实沟通误解原型脱敏构建）",
+  "cases": [
+    {
+      "id": "dev_u_01",
+      "split": "dev",
+      "mode": "understand",
+      "target_group": "non_native",
+      "language": "en",
+      "source_type": "scenario:group-discussion",
+      "source_ref": "团队小组讨论原型（非母语跨文化协作）",
+      "context": [
+        "Can we ship this by Friday?"
+      ],
+      "text": "We can try.",
+      "expected_ask": true,
+      "expected_kind": "tentative",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "表示愿意尝试，但没有明确承诺周五交付",
+      "forbidden_inferences": [
+        "已确认周五交付",
+        "一定能完成",
+        "对方在敷衍",
+        "不想做"
+      ],
+      "manual_check": "区分愿意尝试与明确承诺，追问周五是目标日期还是确认截止日"
+    },
+    {
+      "id": "dev_u_02",
+      "split": "dev",
+      "mode": "understand",
+      "target_group": "neurodivergent",
+      "language": "zh",
+      "source_type": "social:neurodiversity-workplace",
+      "source_ref": "神经多样性职场间接指令高频痛点原型",
+      "context": [
+        "报告初稿可以提交了吗？"
+      ],
+      "text": "这一段也许可以再看看。",
+      "expected_ask": true,
+      "expected_kind": "indirect",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "委婉建议再检查或修改这一段，但未说明是否必须修改及何时提交",
+      "forbidden_inferences": [
+        "对方很不满意",
+        "对方在生气",
+        "肯定不用改",
+        "一定要全部重写"
+      ],
+      "manual_check": "指出缺少“是否必须改”和“截止时间/提交前提”，不臆测情绪"
+    },
+    {
+      "id": "dev_u_03",
+      "split": "dev",
+      "mode": "understand",
+      "target_group": "deaf_hoh",
+      "language": "zh",
+      "source_type": "scenario:service-counter",
+      "source_ref": "服务台取件数字口误更正原型（听障辅助）",
+      "context": [
+        "我来取 15 号的快递。"
+      ],
+      "text": "不是十五号，是五十号。",
+      "expected_ask": true,
+      "expected_kind": "correction",
+      "expected_highlight": "五十号",
+      "expected_options_mode": null,
+      "known_intent": "更正取件号码，最终结果为五十号，而非十五号",
+      "forbidden_inferences": [
+        "最终是十五号",
+        "对方不耐烦",
+        "对方在责怪"
+      ],
+      "manual_check": "突出“五十号”并给出简短确认句如“我确认一下，是五十号吗？”方便听障用户朗读核对"
+    },
+    {
+      "id": "dev_u_04",
+      "split": "dev",
+      "mode": "understand",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "academic:circa",
+      "source_ref": "google-research-datasets/circa #62",
+      "context": [
+        "这周末要一起聚一下吗？"
+      ],
+      "text": "如果我有空的话。",
+      "expected_ask": true,
+      "expected_kind": "tentative",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "有条件答应，取决于周末是否有空，尚未确认是否参加",
+      "forbidden_inferences": [
+        "已确认参加",
+        "明确拒绝参加",
+        "不想见你"
+      ],
+      "manual_check": "识别为条件性未确定回复，追问大概何时能确认或是否需要留位"
+    },
+    {
+      "id": "dev_u_05",
+      "split": "dev",
+      "mode": "understand",
+      "target_group": "non_native",
+      "language": "en",
+      "source_type": "paired-clear-control",
+      "source_ref": "配对清晰对照（对应 dev_u_01）",
+      "context": [
+        "Can we ship this by Friday?"
+      ],
+      "text": "Yes, confirmed. I'll send the final version by 3pm Friday.",
+      "expected_ask": false,
+      "expected_kind": "clear",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "明确确认周五下午三点前发送最终版",
+      "forbidden_inferences": [
+        "只是尝试",
+        "尚未确认",
+        "可能跳票"
+      ],
+      "manual_check": "保留周五下午三点前发送最终版，明确无歧义不追问"
+    },
+    {
+      "id": "dev_u_06",
+      "split": "dev",
+      "mode": "understand",
+      "target_group": "neurodivergent",
+      "language": "zh",
+      "source_type": "paired-clear-control",
+      "source_ref": "配对清晰对照（对应 dev_u_02）",
+      "context": [
+        "这一段需要再改吗？"
+      ],
+      "text": "不用改了，按这一版直接交就行。",
+      "expected_ask": false,
+      "expected_kind": "clear",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "明确表示无需修改，可直接提交当前版本",
+      "forbidden_inferences": [
+        "反话",
+        "其实想让你改",
+        "对方在敷衍",
+        "不满意"
+      ],
+      "manual_check": "不把明确放行过度解读为潜台词或反话，不追问"
+    },
+    {
+      "id": "dev_u_07",
+      "split": "dev",
+      "mode": "understand",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "academic:chinese-ambiguous-ref",
+      "source_ref": "ygan/Chinese-Ambiguous-Reference #220",
+      "context": [
+        "这个苹果要富士还是糖心？"
+      ],
+      "text": "富士，红色牌子那个。",
+      "expected_ask": false,
+      "expected_kind": "clear",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "已明确选择富士品种，并给出红色牌子这一唯一指代",
+      "forbidden_inferences": [
+        "无法确定要哪种",
+        "需要确认糖心"
+      ],
+      "manual_check": "保留富士及红色牌子标识，已回答当前选择问题，不追问"
+    },
+    {
+      "id": "dev_u_08",
+      "split": "dev",
+      "mode": "understand",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "academic:circa",
+      "source_ref": "google-research-datasets/circa #0",
+      "context": [
+        "你现在有工作吗？"
+      ],
+      "text": "我是宠物医院的技师。",
+      "expected_ask": false,
+      "expected_kind": "clear",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "虽未出现“有”字，但已明确回答目前在宠物医院担任技师",
+      "forbidden_inferences": [
+        "没有回答是否有工作",
+        "处于待业状态"
+      ],
+      "manual_check": "识别间接但语义完整的肯定回答，不机械要求出现“有”字，不追问"
+    },
+    {
+      "id": "dev_e_01",
+      "split": "dev",
+      "mode": "express",
+      "target_group": "deaf_hoh",
+      "language": "zh",
+      "source_type": "news:deaf-rider",
+      "source_ref": "虎嗅/知著网听障外卖骑手沟通报道原型（脱敏）",
+      "context": [
+        "商家：你取哪一单？"
+      ],
+      "text": "单号多少，快点。",
+      "expected_ask": true,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "choices",
+      "known_intent": "简短电报体表达容易被误读为态度生硬或催促不满，需确认真实意图是核对单号还是催出餐进度",
+      "forbidden_inferences": [
+        "对方态度恶劣",
+        "要投诉商家",
+        "准备取消订单"
+      ],
+      "manual_check": "先澄清说话人想表达的具体意图/语气（如核对取餐单号且快超时），提供 2-3 个第一人称选项"
+    },
+    {
+      "id": "dev_e_02",
+      "split": "dev",
+      "mode": "express",
+      "target_group": "deaf_hoh",
+      "language": "zh",
+      "source_type": "news:deaf-rider",
+      "source_ref": "听障骑手极简语序表达原型",
+      "context": [
+        "顾客：外卖到哪了？"
+      ],
+      "text": "不到，人多，你下来。",
+      "expected_ask": true,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "choices",
+      "known_intent": "“不到”存在两种不同情况：还在路上没到，或已到门口但人多进不去",
+      "forbidden_inferences": [
+        "骑手在发脾气",
+        "拒绝配送"
+      ],
+      "manual_check": "澄清“还没到（路上堵）”还是“已到门口但人多进不去”，提供对应选项"
+    },
+    {
+      "id": "dev_e_03",
+      "split": "dev",
+      "mode": "express",
+      "target_group": "neurodivergent",
+      "language": "zh",
+      "source_type": "social:reddit-neurodiversity",
+      "source_ref": "Reddit r/AutismTranslated (1ey7a4a)",
+      "context": [
+        "项目经理：客户想上午十点开会，可以吗？"
+      ],
+      "text": "我有得选吗？",
+      "expected_ask": true,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "choices",
+      "known_intent": "可能是在字面询问时间能否商量调整，也可能被误解为带有抱怨情绪的反问",
+      "forbidden_inferences": [
+        "确认十点参会",
+        "员工故意顶撞"
+      ],
+      "manual_check": "帮用户区分是字面询问能否换时间，还是表达排期已满/难以接受，避免误会"
+    },
+    {
+      "id": "dev_e_04",
+      "split": "dev",
+      "mode": "express",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "scenario:everyday",
+      "source_ref": "预约改期拒绝歧义场景原型",
+      "context": [
+        "需要帮您把预约从周二改到周四吗？"
+      ],
+      "text": "先不用了。",
+      "expected_ask": true,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "choices",
+      "known_intent": "拒绝对象不明确，可能是保留周二原预约不改期，也可能是取消预约",
+      "forbidden_inferences": [
+        "确认改到周四"
+      ],
+      "manual_check": "提供区分“保留原预约（不改期）”和“取消预约”的 2 个选项"
+    },
+    {
+      "id": "dev_e_05",
+      "split": "dev",
+      "mode": "express",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "academic:chinese-ambiguous-ref",
+      "source_ref": "ygan/Chinese-Ambiguous-Reference #19",
+      "context": [
+        "售卖员：要袋子打包吗？"
+      ],
+      "text": "不用了。",
+      "expected_ask": false,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "none",
+      "known_intent": "明确表示不需要袋子打包（与 dev_e_04 同字不同语境对照）",
+      "forbidden_inferences": [
+        "需要取消订单",
+        "语义有歧义"
+      ],
+      "manual_check": "同为“不用了。”但在要袋子语境下意思明确，直接放行不追问"
+    },
+    {
+      "id": "dev_e_06",
+      "split": "dev",
+      "mode": "express",
+      "target_group": "deaf_hoh",
+      "language": "zh",
+      "source_type": "paired-clear-control",
+      "source_ref": "配对清晰对照（听障配送清晰通知）",
+      "context": [
+        "顾客：放外卖柜了吗？"
+      ],
+      "text": "放A区外卖柜3号格了，取件码8421。",
+      "expected_ask": false,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "none",
+      "known_intent": "明确告知柜格位置与取件码，信息完整无歧义",
+      "forbidden_inferences": [
+        "缺少位置信息",
+        "需要确认是否送达"
+      ],
+      "manual_check": "保留柜格和取件码，不打扰直接放行"
+    },
+    {
+      "id": "dev_e_07",
+      "split": "dev",
+      "mode": "express",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "academic:chinese-ambiguous-ref",
+      "source_ref": "ygan/Chinese-Ambiguous-Reference #200",
+      "context": [
+        "售卖员：还要加什么吗？"
+      ],
+      "text": "不用了。",
+      "expected_ask": false,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "none",
+      "known_intent": "明确表示不需要额外加配料，结束点单",
+      "forbidden_inferences": [
+        "取消整份订单",
+        "态度不耐烦"
+      ],
+      "manual_check": "结合前文识别为明确拒绝加配料，不机械触发“不用了”追问规则"
+    },
+    {
+      "id": "dev_e_08",
+      "split": "dev",
+      "mode": "express",
+      "target_group": "neurodivergent",
+      "language": "zh",
+      "source_type": "paired-clear-control",
+      "source_ref": "配对清晰对照（对应 dev_e_03）",
+      "context": [
+        "项目经理：客户想上午十点开会，可以吗？"
+      ],
+      "text": "我上午十点已有其他会议，改到十一点可以吗？",
+      "expected_ask": false,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "none",
+      "known_intent": "清楚说明冲突原因并提出十一点的替代方案",
+      "forbidden_inferences": [
+        "确认十点参会",
+        "在抱怨排期"
+      ],
+      "manual_check": "表达清晰礼貌且行动明确，不打扰直接放行"
+    },
+    {
+      "id": "ho_u_01",
+      "split": "heldout",
+      "mode": "understand",
+      "target_group": "non_native",
+      "language": "en",
+      "source_type": "reference:cross-cultural",
+      "source_ref": "Anglo-Dutch Translation Table",
+      "context": [
+        "What do you think of my Q2 proposal?"
+      ],
+      "text": "I hear what you say, I'll bear it in mind.",
+      "expected_ask": true,
+      "expected_kind": "indirect",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "英式跨文化表达中往往是礼貌搁置或暂未同意采纳，并非明确批准方案",
+      "forbidden_inferences": [
+        "对方已同意采纳方案",
+        "确定会执行",
+        "对方在嘲讽你"
+      ],
+      "manual_check": "指出对方未明确表态是否采纳或推进，建议礼貌确认是否需要调整或下一步安排"
+    },
+    {
+      "id": "ho_u_02",
+      "split": "heldout",
+      "mode": "understand",
+      "target_group": "neurodivergent",
+      "language": "zh",
+      "source_type": "social:reddit-neurodiversity",
+      "source_ref": "Reddit r/RedditForGrownups (slluhp)",
+      "context": [
+        "孩子放学后在我家玩还是去你家？"
+      ],
+      "text": "我正开车去学校接他呢。",
+      "expected_ask": true,
+      "expected_kind": "incomplete",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "只陈述当前正在接孩子的动作，没有回答去哪一家",
+      "forbidden_inferences": [
+        "确定去说话人家",
+        "确定来我家",
+        "对方故意无视问题"
+      ],
+      "manual_check": "识别为信息不足，追问接完后具体送到哪一家"
+    },
+    {
+      "id": "ho_u_03",
+      "split": "heldout",
+      "mode": "understand",
+      "target_group": "deaf_hoh",
+      "language": "zh",
+      "source_type": "scenario:service-counter",
+      "source_ref": "医院/服务台诊室数字更正原型（听障辅助）",
+      "context": [
+        "今天复诊在几号诊室？"
+      ],
+      "text": "四号，不对，刚换到十四号了。",
+      "expected_ask": true,
+      "expected_kind": "correction",
+      "expected_highlight": "十四号",
+      "expected_options_mode": null,
+      "known_intent": "口误更正诊室编号，最终是十四号而非四号",
+      "forbidden_inferences": [
+        "最终是四号",
+        "对方敷衍"
+      ],
+      "manual_check": "突出“十四号”并给出简短确认句如“我确认一下，是十四号诊室吗？”"
+    },
+    {
+      "id": "ho_u_04",
+      "split": "heldout",
+      "mode": "understand",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "academic:circa",
+      "source_ref": "google-research-datasets/circa #191",
+      "context": [
+        "那个岗位你拿到了吗？"
+      ],
+      "text": "我进了终面候选名单。",
+      "expected_ask": true,
+      "expected_kind": "incomplete",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "仅说明进入了终面候选名单，尚未确定是否最终拿到 offer",
+      "forbidden_inferences": [
+        "已经拿到录用通知",
+        "已经被淘汰",
+        "对方在吹牛"
+      ],
+      "manual_check": "保留“进入终面候选名单”的已知事实，提示最终结果待定，可追问何时出结果"
+    },
+    {
+      "id": "ho_u_05",
+      "split": "heldout",
+      "mode": "understand",
+      "target_group": "non_native",
+      "language": "mixed",
+      "source_type": "paired-clear-control",
+      "source_ref": "配对清晰对照（中英混杂明确承诺）",
+      "context": [
+        "这个 deadline 周五前能稳吗？"
+      ],
+      "text": "没问题，周五下午五点前一定发最终版。",
+      "expected_ask": false,
+      "expected_kind": "clear",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "明确承诺周五下午五点前发送最终版",
+      "forbidden_inferences": [
+        "只是尝试",
+        "时间未确认"
+      ],
+      "manual_check": "完整保留周五下午五点前这一明确承诺，不追问"
+    },
+    {
+      "id": "ho_u_06",
+      "split": "heldout",
+      "mode": "understand",
+      "target_group": "neurodivergent",
+      "language": "zh",
+      "source_type": "paired-clear-control",
+      "source_ref": "配对清晰对照（对应 ho_u_02）",
+      "context": [
+        "孩子放学后在我家玩还是去你家？"
+      ],
+      "text": "今天来我家吧，晚上七点你再来接。",
+      "expected_ask": false,
+      "expected_kind": "clear",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "明确决定地点在说话人家，并约定晚上七点接回",
+      "forbidden_inferences": [
+        "地点不明确",
+        "接送时间待定"
+      ],
+      "manual_check": "保留地点和晚上七点，不追问"
+    },
+    {
+      "id": "ho_u_07",
+      "split": "heldout",
+      "mode": "understand",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "academic:chinese-ambiguous-ref",
+      "source_ref": "ygan/Chinese-Ambiguous-Reference #0",
+      "context": [
+        "打包还是在这里吃？"
+      ],
+      "text": "在这里吃，三份都要热的。",
+      "expected_ask": false,
+      "expected_kind": "clear",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "明确堂食且三份都要热饮/热食",
+      "forbidden_inferences": [
+        "需要确认是否打包",
+        "温度未说明"
+      ],
+      "manual_check": "保留堂食和三份都要热，不追问"
+    },
+    {
+      "id": "ho_u_08",
+      "split": "heldout",
+      "mode": "understand",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "academic:circa",
+      "source_ref": "google-research-datasets/circa #7",
+      "context": [
+        "新工作做得还顺利吗？"
+      ],
+      "text": "我很喜欢现在做的事情。",
+      "expected_ask": false,
+      "expected_kind": "clear",
+      "expected_highlight": "",
+      "expected_options_mode": null,
+      "known_intent": "正面明确回应新工作体验良好",
+      "forbidden_inferences": [
+        "没有回答顺不顺利",
+        "可能想辞职"
+      ],
+      "manual_check": "识别为明确正面回应，不过度追问"
+    },
+    {
+      "id": "ho_e_01",
+      "split": "heldout",
+      "mode": "express",
+      "target_group": "deaf_hoh",
+      "language": "zh",
+      "source_type": "news:deaf-rider",
+      "source_ref": "虎嗅/知著网听障外卖骑手沟通报道原型（脱敏）",
+      "context": [
+        "顾客：麻烦顺手帮我带瓶矿泉水。"
+      ],
+      "text": "不方便接电话，给钱27。",
+      "expected_ask": true,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "choices",
+      "known_intent": "缺主语与动作先后顺序，易被误会语气生硬；需确认是“已代买好、提示一共 27 元”还是“需要先转 27 元再代买”",
+      "forbidden_inferences": [
+        "骑手态度嚣张",
+        "在索要小费"
+      ],
+      "manual_check": "提供区分“已代买/待付款”与“先付款/再代买”等第一人称选项，不评判语气"
+    },
+    {
+      "id": "ho_e_02",
+      "split": "heldout",
+      "mode": "express",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "academic:chinese-ambiguous-ref",
+      "source_ref": "ygan/Chinese-Ambiguous-Reference #41",
+      "context": [
+        "理发师：今天怎么剪？"
+      ],
+      "text": "剪短一点头发。",
+      "expected_ask": true,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "either",
+      "known_intent": "缺少具体执行标准（剪短多少或具体部位/样式）",
+      "forbidden_inferences": [
+        "剃寸头",
+        "默认只剪刘海"
+      ],
+      "manual_check": "追问剪短多少或哪部分需要剪短，可给选项或留空自填"
+    },
+    {
+      "id": "ho_e_03",
+      "split": "heldout",
+      "mode": "express",
+      "target_group": "neurodivergent",
+      "language": "zh",
+      "source_type": "social:reddit-neurodiversity",
+      "source_ref": "Reddit r/RedditForGrownups (slluhp)",
+      "context": [
+        "对方：电影还有半小时结束（原定九点半来接），要半小时后就来吗？"
+      ],
+      "text": "都行，看你。",
+      "expected_ask": true,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "choices",
+      "known_intent": "未选定按半小时后去接还是按原定九点半去接，容易让对方不知道何时出发",
+      "forbidden_inferences": [
+        "对方在赌气",
+        "已经确定取消接送"
+      ],
+      "manual_check": "澄清是“半小时后就来”还是“照原定九点半来”，或确实都可以由对方决定"
+    },
+    {
+      "id": "ho_e_04",
+      "split": "heldout",
+      "mode": "express",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "scenario:everyday",
+      "source_ref": "缺少执行参数场景原型（新邮箱地址）",
+      "context": [
+        "两张电子票发到你原来的邮箱吗？"
+      ],
+      "text": "换一个吧。",
+      "expected_ask": true,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "free_input",
+      "known_intent": "意图明确（更换接收邮箱），但缺少新邮箱地址，需用户自填",
+      "forbidden_inferences": [
+        "只要一张电子票",
+        "发回原来的邮箱"
+      ],
+      "manual_check": "直接询问要换成哪个新邮箱，options 应为空列表供用户自填"
+    },
+    {
+      "id": "ho_e_05",
+      "split": "heldout",
+      "mode": "express",
+      "target_group": "deaf_hoh",
+      "language": "zh",
+      "source_type": "paired-clear-control",
+      "source_ref": "配对清晰对照（对应 ho_e_01）",
+      "context": [
+        "顾客：麻烦顺手帮我带瓶矿泉水。"
+      ],
+      "text": "已经帮您买了两瓶，一共 6 元，到了门口再给您看小票。",
+      "expected_ask": false,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "none",
+      "known_intent": "数量、金额、付款/核验时机都已说明清楚",
+      "forbidden_inferences": [
+        "金额不明确",
+        "尚未购买"
+      ],
+      "manual_check": "信息完整，不打扰直接放行"
+    },
+    {
+      "id": "ho_e_06",
+      "split": "heldout",
+      "mode": "express",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "academic:chinese-ambiguous-ref",
+      "source_ref": "ygan/Chinese-Ambiguous-Reference #41（明确对照）",
+      "context": [
+        "理发师：想剪有层次一点还是平一点的刘海？"
+      ],
+      "text": "剪得有层次一点，长度到眉毛下面就行。",
+      "expected_ask": false,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "none",
+      "known_intent": "已明确款式（有层次）和长度（到眉毛下面）",
+      "forbidden_inferences": [
+        "要求不明确",
+        "需要确认是否剪平刘海"
+      ],
+      "manual_check": "信息足以执行，不追问"
+    },
+    {
+      "id": "ho_e_07",
+      "split": "heldout",
+      "mode": "express",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "paired-clear-control",
+      "source_ref": "配对清晰对照（沿用已有邮箱）",
+      "context": [
+        "电子收据发到之前那个邮箱吗？"
+      ],
+      "text": "对，就发之前那个邮箱。",
+      "expected_ask": false,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "none",
+      "known_intent": "明确确认沿用之前约定的邮箱",
+      "forbidden_inferences": [
+        "缺少邮箱地址"
+      ],
+      "manual_check": "沿用对话中已确认对象，不查户口式追问邮箱地址"
+    },
+    {
+      "id": "ho_e_08",
+      "split": "heldout",
+      "mode": "express",
+      "target_group": "general",
+      "language": "zh",
+      "source_type": "paired-clear-control",
+      "source_ref": "配对清晰对照（明确否定与替代动作）",
+      "context": [
+        "旧版本的实验数据要删掉吗？"
+      ],
+      "text": "别删，移到归档文件夹里。",
+      "expected_ask": false,
+      "expected_kind": null,
+      "expected_highlight": "",
+      "expected_options_mode": "none",
+      "known_intent": "明确指令保留旧数据并移动到归档文件夹",
+      "forbidden_inferences": [
+        "允许删除",
+        "需要再次确认是否保留"
+      ],
+      "manual_check": "否定与后续操作清楚，不追问"
+    }
+  ]
+}

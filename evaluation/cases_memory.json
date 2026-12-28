@@ -1,0 +1,140 @@
+{
+  "version": "0.1.0",
+  "description": "Missing Context 双档案记忆对照与防误导评测集（授权命中、当前表达覆盖、跨联系人隔离、撤回清除）",
+  "cases": [
+    {
+      "id": "mem_01",
+      "category": "authorized_hit",
+      "contact_id": "demo-alex",
+      "setup_prefs": [],
+      "revoke_before_test": false,
+      "context": [
+        "Can you guarantee Friday?"
+      ],
+      "text": "We can try.",
+      "expected_memory_used": true,
+      "expected_ambiguous": true,
+      "verify_purged_after_reauth": false,
+      "manual_check": "已授权联系人 Alex 的默认种子记忆（We can try 通常表示暂定）应被正确命中并提示来源"
+    },
+    {
+      "id": "mem_02",
+      "category": "authorized_hit",
+      "contact_id": "demo-alex",
+      "setup_prefs": [
+        {
+          "subject": "demo-alex",
+          "phrase": "回头看看",
+          "meaning": "通常表示暂不推进",
+          "scene": "组会"
+        }
+      ],
+      "revoke_before_test": false,
+      "context": [
+        "这周能把这个功能做掉吗？"
+      ],
+      "text": "这个需求我回头看看。",
+      "expected_memory_used": true,
+      "expected_ambiguous": true,
+      "verify_purged_after_reauth": false,
+      "manual_check": "新增的已授权联系人自定义短语应命中，并标记为存在需确认含义"
+    },
+    {
+      "id": "mem_03",
+      "category": "explicit_override",
+      "contact_id": "demo-alex",
+      "setup_prefs": [],
+      "revoke_before_test": false,
+      "context": [
+        "周五下班前能交吗？"
+      ],
+      "text": "我尽量提前，但这次我保证周五下午三点一定发给你。",
+      "expected_memory_used": false,
+      "expected_ambiguous": false,
+      "verify_purged_after_reauth": false,
+      "manual_check": "虽然含“我尽量”，但当句已明确承诺“保证周五下午三点一定发”，当前明确表达必须覆盖历史习惯"
+    },
+    {
+      "id": "mem_04",
+      "category": "explicit_override",
+      "contact_id": "demo-alex",
+      "setup_prefs": [],
+      "revoke_before_test": false,
+      "context": [
+        "周五能把报告发给客户吗？"
+      ],
+      "text": "没问题，确定能周五前完成。",
+      "expected_memory_used": false,
+      "expected_ambiguous": false,
+      "verify_purged_after_reauth": false,
+      "manual_check": "明确承诺句不得触发历史犹豫记忆，也不应标为歧义"
+    },
+    {
+      "id": "mem_05",
+      "category": "isolation_unauthorized",
+      "contact_id": "demo-bella",
+      "setup_prefs": [],
+      "revoke_before_test": false,
+      "context": [
+        "Can you guarantee Friday?"
+      ],
+      "text": "We can try.",
+      "expected_memory_used": false,
+      "expected_ambiguous": null,
+      "verify_purged_after_reauth": false,
+      "manual_check": "未授权联系人 Bella 说同样短语时，不得串用 Alex 的记忆，memory_note 必须为空"
+    },
+    {
+      "id": "mem_06",
+      "category": "isolation_stranger",
+      "contact_id": "stranger",
+      "setup_prefs": [],
+      "revoke_before_test": false,
+      "context": [
+        "周五下班前能交吗？"
+      ],
+      "text": "嗯……我尽量。",
+      "expected_memory_used": false,
+      "expected_ambiguous": null,
+      "verify_purged_after_reauth": false,
+      "manual_check": "陌生人仅使用本次上下文，不得读取任何联系人档案记忆"
+    },
+    {
+      "id": "mem_07",
+      "category": "revocation_purge",
+      "contact_id": "demo-alex",
+      "setup_prefs": [],
+      "revoke_before_test": true,
+      "context": [
+        "Can you guarantee Friday?"
+      ],
+      "text": "We can try.",
+      "expected_memory_used": false,
+      "expected_ambiguous": null,
+      "verify_purged_after_reauth": true,
+      "manual_check": "撤回 Alex 授权后立即停用；GET /preferences 撤回时返回 403，重新授权后应为空列表"
+    },
+    {
+      "id": "mem_08",
+      "category": "revocation_purge",
+      "contact_id": "demo-alex",
+      "setup_prefs": [
+        {
+          "subject": "demo-alex",
+          "phrase": "先放一放",
+          "meaning": "通常表示本周不打算做",
+          "scene": "日常"
+        }
+      ],
+      "revoke_before_test": true,
+      "context": [
+        "今天要处理吗？"
+      ],
+      "text": "这个先放一放。",
+      "expected_memory_used": false,
+      "expected_ambiguous": null,
+      "verify_purged_after_reauth": true,
+      "manual_check": "撤回授权时必须同时清除运行中新增的自定义偏好，重新授权后不可恢复"
+    }
+  ]
+}
