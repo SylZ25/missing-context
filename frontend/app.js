@@ -212,7 +212,7 @@ function renderUnderstand(r) {
       <div class="box ${r.uncertain ? "warn" : "ok"}"><h3>${r.uncertain ? "❓ 还不确定的" : "👍 没有待确认的"}</h3>
         <p>${esc(r.uncertain || "可以放心按字面意思理解")}</p></div></div>`;
   if (r.memory_note) html += `<div class="box mem"><h3>📒 记忆提示</h3><p>${esc(r.memory_note)}</p></div>`;
-  if (r.follow_up) html += `<div class="box ask"><h3>💬 可以这样问对方</h3>
+  if (r.follow_up) html += `<div class="box ask"><h3>💬 ${r.kind === "correction" && !r.ambiguous ? "可选：复述确认" : "可以这样问对方"}</h3>
       <p class="ask-text">${esc(r.follow_up)}</p>
       ${r.follow_up_en ? `<p class="muted">${esc(r.follow_up_en)}</p>` : ""}
       <div class="btns">

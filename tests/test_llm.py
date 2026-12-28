@@ -73,6 +73,16 @@ class Integration(unittest.TestCase):
         self.assertTrue(r.json()["needs_clarification"])
         self.assertEqual(r.json()["options"], [])
 
+    def test_clear_correction_with_optional_confirmation(self):
+        result = dict(CLEAR, kind="correction", highlight="五十号", explicit="正确的是五十号")
+        for follow_up in ("我确认一下，是五十号吗？", ""):
+            self.reply(dict(result, follow_up=follow_up))
+            response = self.analyze("不是十五号，是五十号。")
+            self.assertEqual(response.status_code, 200)
+            self.assertFalse(response.json()["ambiguous"])
+            self.assertEqual(response.json()["highlight"], "五十号")
+            self.assertEqual(response.json()["follow_up"], follow_up)
+
     def test_invalid(self):
         for data in [{}, dict(CLEAR, kind="correction", highlight="虚构"),
                      dict(CLEAR, evidence=[{"start_s": 5}]), dict(CLEAR, uncertain="缺失")]:

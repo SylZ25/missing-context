@@ -54,5 +54,5 @@ python -m evaluation.run_eval --engine llm --suite all --strict
 
 ## 五、已知基线待协调项（联调 A / D）
 
-1. **口误更正确认句校验冲突**：当前 PR #1 的 `backend/ai/llm.py` 中 `ambiguous != bool(result["follow_up"])` 校验规定 `uncertain == ""` 时 `follow_up` 必须为空，尚不允许 `kind == "correction"` 返回如“我确认一下，是五十号吗？”的简短确认句。本评测集已按团队确认将 `dev_u_03` / `ho_u_03` 设为 `expected_ask: true`，后续迭代提示词时需与 A 同步放宽该条校验。
+1. **数字更正的复述确认**：`dev_u_03` 与 `ho_u_03` 要求保留最终编号并提供可选复述。后端接受 `kind=correction`、`uncertain=""` 且带 `follow_up` 的结果，网页仍将更正显示为明确。
 2. **多模态与记忆尚未注入模型提示词**：当前 PR #1 中 `llm.understand(text, context)` 尚未传入 `pauses` 与 `memory`；接通后即可直接用 `cases_memory.json` 和 `speech_prompts.json` 录制的 A/B 音频做对照实验。
