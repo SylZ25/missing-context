@@ -76,8 +76,10 @@ def understand(text, context):
     result = request(tasks.UNDERSTAND, Understanding, dict(text=text, context=context))
     highlight = result["highlight"]
     ambiguous = bool(result["uncertain"])
-    if (highlight not in text or bool(highlight) != (result["kind"] == "correction")
-            or ambiguous != bool(result["follow_up"]) or (result["kind"] == "clear" and ambiguous)
+    correction = result["kind"] == "correction"
+    invalid_follow_up = ambiguous if correction else ambiguous != bool(result["follow_up"])
+    if (highlight not in text or bool(highlight) != correction
+            or invalid_follow_up or (result["kind"] == "clear" and ambiguous)
             or (result["kind"] == "incomplete" and not ambiguous)):
         raise ModelError("模型的引文或澄清信息不一致，请重试")
     return dict(result, ambiguous=ambiguous, quote=text, follow_up_en="")

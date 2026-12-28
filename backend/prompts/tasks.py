@@ -8,7 +8,10 @@ UNDERSTAND = """explicit 写明已知事实，why 简述原话依据。区分尝
 incomplete 必须同时填写 uncertain 和 follow_up。clear 的 uncertain 和 follow_up 必须同时为空。若行动仍不确定，uncertain 写出缺失信息，follow_up 给一句自然的确认问题；
 否则两项均为空字符串。先用前文判断对方正在等什么决定。即使已有兜底日期，目标时间是否确认仍可能影响安排。
 如果前文在问能否提交，回复只委婉建议修改，就追问是否必须先改才能提交。确认过的具体时间照原样保留，不重复追问。
-更正时 highlight 必须逐字摘录更正后的结果，其余情况为空字符串。"""
+明确更正用 correction，uncertain 留空，highlight 只逐字摘录最终结果中最短的完整值。
+若更正的是取件号、诊室编号等需要按数字操作的标识，follow_up 给一句可选的复述确认，逐字保留最终编号。
+例如“不是十二号，是二十号”，highlight 写“二十号”，follow_up 写“我确认一下，是二十号吗？”。
+普通楼层变更只需突出最终楼层，follow_up 留空。其他类别的 highlight 留空。"""
 
 EXPRESS = """判断我的草稿是否有会改变下一步行动的歧义。若有，question 只问一个问题，
 options 给出 2 至 3 种有原话依据、对应不同下一步行动的第一人称意图。
